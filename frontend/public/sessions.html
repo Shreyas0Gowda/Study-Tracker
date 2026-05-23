@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Tracker - Study Sessions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Study Tracker
+            </div>
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="tasks.html" class="nav-link"><i class="fa-solid fa-list-check"></i> Tasks</a>
+            <a href="sessions.html" class="nav-link active"><i class="fa-regular fa-clock"></i> Study Sessions</a>
+            <a href="suggestions.html" class="nav-link"><i class="fa-solid fa-brain"></i> AI Suggestions</a>
+            <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="card-header">
+                <div>
+                    <h1>Study Sessions</h1>
+                    <p class="text-muted">Log time spent and notes for your tasks.</p>
+                </div>
+                <button class="btn btn-primary" id="btn-add-session"><i class="fa-solid fa-plus"></i> Log Session</button>
+            </header>
+
+            <div class="glass-card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Task</th>
+                                <th>Duration (mins)</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sessions-list">
+                            <tr><td colspan="5" class="text-muted">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Session Modal -->
+    <div class="modal-overlay" id="session-modal">
+        <div class="modal-content">
+            <div class="card-header">
+                <h2 id="session-modal-title">Log Study Session</h2>
+                <button class="btn btn-icon btn-secondary" id="btn-close-session-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="session-form">
+                <input type="hidden" id="session-id">
+                <div class="form-group">
+                    <label class="form-label">Select Task</label>
+                    <select id="session-task" class="form-control" required>
+                        <!-- Populated via API -->
+                    </select>
+                </div>
+                <div style="display:flex; gap:16px;">
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Date</label>
+                        <input type="date" id="session-date" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Duration (minutes)</label>
+                        <input type="number" id="session-duration" class="form-control" min="1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Session Notes</label>
+                    <textarea id="session-notes" class="form-control" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Save Session</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/sessions.js"></script>
+</body>
+</html>

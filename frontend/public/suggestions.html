@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Tracker - AI Suggestions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Study Tracker
+            </div>
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="tasks.html" class="nav-link"><i class="fa-solid fa-list-check"></i> Tasks</a>
+            <a href="sessions.html" class="nav-link"><i class="fa-regular fa-clock"></i> Study Sessions</a>
+            <a href="suggestions.html" class="nav-link active"><i class="fa-solid fa-brain"></i> AI Suggestions</a>
+            <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="card-header">
+                <div>
+                    <h1>AI Suggestions</h1>
+                    <p class="text-muted">Get AI-driven tips and summaries based on your tasks.</p>
+                </div>
+                <button class="btn btn-primary" id="btn-add-suggestion"><i class="fa-solid fa-wand-magic-sparkles"></i> Get Suggestion</button>
+            </header>
+
+            <div class="glass-card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Suggestion</th>
+                                <th>Generated On</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suggestions-list">
+                            <tr><td colspan="4" class="text-muted">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Generate Suggestion Modal -->
+    <div class="modal-overlay" id="suggestion-modal">
+        <div class="modal-content" style="max-width:700px;">
+            <div class="card-header">
+                <h2>Generate AI Suggestion</h2>
+                <button class="btn btn-icon btn-secondary" id="btn-close-suggestion-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="suggestion-form">
+                <div class="form-group">
+                    <label class="form-label">Select Task</label>
+                    <select id="suggestion-task" class="form-control">
+                        <option value="">General Tip (No specific task)</option>
+                        <!-- Populated via API -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Context / Prompt (Optional)</label>
+                    <textarea id="suggestion-context" class="form-control" rows="4" placeholder="What do you need help with?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Now
+                </button>
+            </form>
+            
+            <div id="suggestion-result-container" class="form-group d-none" style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border-color);">
+                <label class="form-label">Generated Suggestion:</label>
+                <div id="suggestion-result-text" class="glass-card" style="padding:16px; font-style:italic; background:var(--bg-secondary);"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/suggestions.js"></script>
+</body>
+</html>

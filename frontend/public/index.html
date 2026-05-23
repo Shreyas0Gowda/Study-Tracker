@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Tracker - Dashboard</title>
+    <!-- Use FontAwesome for simple icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Study Tracker
+            </div>
+            
+            <a href="index.html" class="nav-link active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="tasks.html" class="nav-link"><i class="fa-solid fa-list-check"></i> Tasks</a>
+            <a href="sessions.html" class="nav-link"><i class="fa-regular fa-clock"></i> Study Sessions</a>
+            <a href="suggestions.html" class="nav-link"><i class="fa-solid fa-brain"></i> AI Suggestions</a>
+            <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="card-header">
+                <div>
+                    <h1>Welcome back!</h1>
+                    <p class="text-muted">Here's an overview of your study progress today.</p>
+                </div>
+            </header>
+
+            <div class="grid-stats">
+                <div class="stat-card">
+                    <i class="fa-solid fa-list-check icon-bg"></i>
+                    <span class="label">Pending Tasks</span>
+                    <span class="value" id="stat-pending-tasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-check-circle icon-bg"></i>
+                    <span class="label">Completed Tasks</span>
+                    <span class="value" id="stat-completed-tasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-percent icon-bg"></i>
+                    <span class="label">Progress</span>
+                    <span class="value" id="stat-progress">0%</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-regular fa-clock icon-bg"></i>
+                    <span class="label">Sessions Today</span>
+                    <span class="value" id="stat-today-sessions">0</span>
+                </div>
+            </div>
+
+            <div class="grid-cards">
+                <!-- Recent Tasks Widget -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2>Recent Tasks</h2>
+                        <a href="tasks.html" class="btn btn-secondary btn-sm">View All</a>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-tasks-list">
+                                <tr><td colspan="3" class="text-muted">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Today's Sessions Widget -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2>Today's Sessions</h2>
+                        <a href="sessions.html" class="btn btn-secondary btn-sm">View All</a>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody id="today-sessions-list">
+                                <tr><td colspan="2" class="text-muted">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

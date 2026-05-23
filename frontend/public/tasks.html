@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Tracker - Tasks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Study Tracker
+            </div>
+            
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="tasks.html" class="nav-link active"><i class="fa-solid fa-list-check"></i> Tasks</a>
+            <a href="sessions.html" class="nav-link"><i class="fa-regular fa-clock"></i> Study Sessions</a>
+            <a href="suggestions.html" class="nav-link"><i class="fa-solid fa-brain"></i> AI Suggestions</a>
+            <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="card-header">
+                <div>
+                    <h1>Tasks</h1>
+                    <p class="text-muted">Manage your assignments and study goals.</p>
+                </div>
+                <button class="btn btn-primary" id="btn-add-task"><i class="fa-solid fa-plus"></i> New Task</button>
+            </header>
+
+            <div class="glass-card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Done</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Due Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-list">
+                            <tr><td colspan="7" class="text-muted">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal-content">
+            <div class="card-header">
+                <h2 id="task-modal-title">Add Task</h2>
+                <button class="btn btn-icon btn-secondary" id="btn-close-task-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="task-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="task-desc" class="form-control" rows="3"></textarea>
+                </div>
+                <div style="display:flex; gap:16px;">
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Priority</label>
+                        <select id="task-priority" class="form-control">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Category</label>
+                        <select id="task-category" class="form-control">
+                            <option value="">None</option>
+                            <!-- Populated via API -->
+                        </select>
+                    </div>
+                </div>
+                <div style="display:flex; gap:16px;">
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Status</label>
+                        <select id="task-status" class="form-control">
+                            <option value="pending" selected>Pending</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" id="task-due-date" class="form-control">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/tasks.js"></script>
+</body>
+</html>

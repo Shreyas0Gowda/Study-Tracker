@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Tracker - Progress</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Study Tracker
+            </div>
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="tasks.html" class="nav-link"><i class="fa-solid fa-list-check"></i> Tasks</a>
+            <a href="schedule.html" class="nav-link"><i class="fa-regular fa-calendar-days"></i> Schedule</a>
+            <a href="notes.html" class="nav-link"><i class="fa-solid fa-book"></i> Notes</a>
+            <a href="summary.html" class="nav-link"><i class="fa-solid fa-brain"></i> AI Summaries</a>
+            <a href="progress.html" class="nav-link active"><i class="fa-solid fa-chart-line"></i> Progress</a>
+            <a href="reminders.html" class="nav-link"><i class="fa-solid fa-bell"></i> Reminders</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="card-header">
+                <div>
+                    <h1>Progress Tracking</h1>
+                    <p class="text-muted">Analyze your study habits and task completion rates.</p>
+                </div>
+            </header>
+
+            <div class="grid-stats">
+                <div class="stat-card">
+                    <span class="label">Total Tasks</span>
+                    <span class="value" id="prog-total">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">Completed Tasks</span>
+                    <span class="value" id="prog-completed" style="color: var(--success);">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">Completion Rate</span>
+                    <span class="value" id="prog-rate">0%</span>
+                </div>
+            </div>
+
+            <div class="glass-card" style="min-height:300px; display:flex; align-items:center; justify-content:center;">
+                <div style="text-align:center;">
+                    <i class="fa-solid fa-chart-column" style="font-size: 4rem; color:var(--text-secondary); margin-bottom:16px;"></i>
+                    <h2>Keep up the good work!</h2>
+                    <p class="text-muted">More detailed charts will be available as you complete more tasks.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/progress.js"></script>
+</body>
+</html>

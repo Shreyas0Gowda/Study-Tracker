@@ -1,0 +1,12 @@
+{
+  "name": "ai-study-tracker-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for AI Study Tracker",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.2"
+  }
+}

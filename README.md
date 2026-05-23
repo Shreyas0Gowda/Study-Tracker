@@ -1,4 +1,4 @@
-# AI Study Tracker
+# Study Tracker
 
 A complete, full-stack student productivity application built with Python (FastAPI), PostgreSQL, Vanilla TypeScript, HTML, and CSS. 
 
